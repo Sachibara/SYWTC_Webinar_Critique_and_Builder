@@ -1,0 +1,67 @@
+{
+  "name": "KnowledgeSource",
+  "type": "object",
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "description": "Stable id, e.g. 'mfts' or 'webinar-2024-03'"
+    },
+    "title": {
+      "type": "string"
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "book",
+        "webinar_transcript",
+        "summit_transcript",
+        "challenge_transcript",
+        "founder_voice",
+        "other"
+      ]
+    },
+    "chunk_count": {
+      "type": "number",
+      "default": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ingesting",
+        "ready",
+        "error"
+      ],
+      "default": "ingesting"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "source_id",
+    "title",
+    "source_type"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

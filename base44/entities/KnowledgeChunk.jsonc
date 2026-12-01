@@ -1,0 +1,61 @@
+{
+  "name": "KnowledgeChunk",
+  "type": "object",
+  "properties": {
+    "chunk_id": {
+      "type": "string"
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "source_title": {
+      "type": "string"
+    },
+    "source_type": {
+      "type": "string"
+    },
+    "section": {
+      "type": "string",
+      "description": "Chapter or transcript segment label"
+    },
+    "page_start": {
+      "type": "number"
+    },
+    "page_end": {
+      "type": "number"
+    },
+    "text": {
+      "type": "string"
+    },
+    "checksum": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "chunk_id",
+    "source_id",
+    "text"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

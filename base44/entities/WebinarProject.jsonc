@@ -1,0 +1,135 @@
+{
+  "name": "WebinarProject",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "critique",
+        "build"
+      ],
+      "default": "critique"
+    },
+    "source": {
+      "type": "object",
+      "description": "Recording link details",
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "platform": {
+          "type": "string"
+        },
+        "video_id": {
+          "type": "string"
+        }
+      }
+    },
+    "transcript_status": {
+      "type": "string",
+      "enum": [
+        "none",
+        "fetching",
+        "processing",
+        "ready",
+        "failed"
+      ],
+      "default": "none"
+    },
+    "transcript_error": {
+      "type": "string"
+    },
+    "transcript_meta": {
+      "type": "object",
+      "description": "source, language, duration_sec, chars, parts"
+    },
+    "transcription_job": {
+      "type": "object",
+      "description": "Async provider job (AssemblyAI id + started_at)"
+    },
+    "critique_status": {
+      "type": "string",
+      "enum": [
+        "none",
+        "analyzing",
+        "ready",
+        "failed"
+      ],
+      "default": "none"
+    },
+    "critique_progress": {
+      "type": "object",
+      "description": "{ done, total }"
+    },
+    "critique_notes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Per-part structured notes (map step)"
+    },
+    "critique": {
+      "type": "object",
+      "description": "Final critique report"
+    },
+    "voice_profile_id": {
+      "type": "string",
+      "description": "ClientVoiceProfile used for scripts"
+    },
+    "brief": {
+      "type": "object",
+      "description": "Builder facts: topic, audience, offer, length, stories..."
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Builder sections: key, outline, script, minutes, engagement_prompts, updated_at"
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "suggested_replies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "archived": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "title",
+    "mode"
+  ],
+  "rls": {
+    "create": true,
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

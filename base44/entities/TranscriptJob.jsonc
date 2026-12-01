@@ -1,0 +1,26 @@
+{
+  "name": "TranscriptJob",
+  "type": "object",
+  "properties": {
+    "owner": {
+      "type": "string"
+    },
+    "fingerprint": {
+      "type": "string"
+    },
+    "job_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "owner",
+    "fingerprint",
+    "job_id"
+  ],
+  "rls": {
+    "create": false,
+    "read": false,
+    "update": false,
+    "delete": false
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "name": "ClientVoiceProfile",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "self_description": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "tone_traits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "formality": {
+      "type": "string"
+    },
+    "energy": {
+      "type": "string"
+    },
+    "humor": {
+      "type": "string"
+    },
+    "sentence_style": {
+      "type": "string"
+    },
+    "vocabulary": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "signature_phrases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "do": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dont": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sample_paragraph": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "string"
+    },
+    "samples_meta": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Where samples came from (links, word counts) \u2014 not the raw text"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "create": true,
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}
