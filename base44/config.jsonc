@@ -1,7 +1,7 @@
 {
   "name": "SYWTC Webinar Critique and Builder",
   "description": "Client-facing virtual webinar coach: transcribes YouTube/Vimeo/Zoom recordings, critiques the pitch with the Millions From The Stage® methodology, and builds new webinar scripts in the client's own voice.",
-  "visibility": "private",
+  "visibility": "public",
   "site": {
     "installCommand": "npm install",
     "buildCommand": "npm run build",
